@@ -1,0 +1,372 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: var(--font-sans);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Nazora Express brand tokens                                         */
+/* ------------------------------------------------------------------ */
+
+@theme inline {
+    --color-brand: var(--brand);
+    --color-brand-strong: var(--brand-strong);
+    --color-ink: var(--ink);
+    --color-ink-soft: var(--ink-soft);
+    --color-ivory: var(--ivory);
+    --color-sun: var(--sun);
+}
+
+:root {
+    --brand: #0f766e;
+    --brand-strong: #065f46;
+    --ink: #0b1f1a;
+    --ink-soft: #51655e;
+    --ivory: #f7f5ee;
+    --sun: #f5a524;
+}
+
+.dark {
+    --brand: #2dd4bf;
+    --brand-strong: #0d9488;
+    --ink: #eef5f1;
+    --ink-soft: #9db3ab;
+    --ivory: #07110e;
+    --sun: #fbbf24;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.hero-grid {
+    background-image:
+        linear-gradient(to right, rgba(11, 31, 26, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 31, 26, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 18%, black, transparent);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 18%, black, transparent);
+}
+
+.dark .hero-grid {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+}
+
+::selection {
+    background-color: color-mix(in oklch, var(--brand) 24%, transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero: illustrated bus journey                                       */
+/* ------------------------------------------------------------------ */
+
+.motion-scene {
+    container-type: inline-size;
+}
+
+.motion-scene .bus {
+    transform: translateX(0);
+    will-change: transform;
+}
+
+.motion-scene .passenger {
+    opacity: 1;
+}
+
+.motion-scene[data-phase="arrive"] .bus {
+    animation: bus-arrive 2.8s cubic-bezier(0.45, 0.05, 0.2, 1) both;
+}
+
+.motion-scene[data-phase="depart"] .bus {
+    animation: bus-depart 3.2s cubic-bezier(0.5, 0, 0.65, 0.4) both;
+}
+
+.motion-scene[data-phase="arrive"] .wheel,
+.motion-scene[data-phase="depart"] .wheel {
+    animation: wheel-spin 0.65s linear infinite;
+}
+
+.wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.motion-scene .road-dashes {
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.75) 0 22px,
+        transparent 22px 52px
+    );
+}
+
+.motion-scene[data-phase="arrive"] .road-dashes,
+.motion-scene[data-phase="depart"] .road-dashes {
+    animation: road-slide 0.7s linear infinite;
+}
+
+.motion-scene[data-phase="arrive"] .passenger {
+    animation: passenger-in 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) var(--delay, 0ms) both;
+}
+
+.motion-scene[data-phase="board"] .passenger {
+    animation: passenger-board 2.15s cubic-bezier(0.4, 0.1, 0.3, 1)
+        calc(var(--delay, 0ms) + 150ms) both;
+}
+
+.motion-scene[data-phase="depart"] .passenger {
+    opacity: 0;
+}
+
+.motion-scene[data-phase="depart"] .speed-line {
+    animation: speed-line 0.65s ease-in-out infinite;
+}
+
+.cloud {
+    animation: cloud-drift 14s ease-in-out infinite alternate;
+}
+
+.sun {
+    animation: sun-float 9s ease-in-out infinite;
+}
+
+.hero-underline {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw-line 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.5s forwards;
+}
+
+@keyframes bus-arrive {
+    from {
+        transform: translateX(-150%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes bus-depart {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(240%);
+    }
+}
+
+@keyframes wheel-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes road-slide {
+    to {
+        background-position-x: -104px;
+    }
+}
+
+@keyframes passenger-in {
+    from {
+        opacity: 0;
+        transform: translateY(9px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes passenger-board {
+    0% {
+        transform: translateX(0) translateY(0);
+        opacity: 1;
+    }
+    72% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(13cqw) translateY(-2px);
+        opacity: 0;
+    }
+}
+
+@keyframes speed-line {
+    0% {
+        opacity: 0;
+        transform: translateX(12px) scaleX(0.6);
+    }
+    45% {
+        opacity: 0.85;
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-18px) scaleX(1.1);
+    }
+}
+
+@keyframes cloud-drift {
+    from {
+        transform: translateX(-10px);
+    }
+    to {
+        transform: translateX(22px);
+    }
+}
+
+@keyframes sun-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes draw-line {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
