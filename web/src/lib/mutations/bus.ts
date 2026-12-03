@@ -9,7 +9,9 @@ export interface CreateBusData {
   image: File | null;
 }
 
-export async function createBus(data: CreateBusData) {
+export type UpdateBusData = CreateBusData;
+
+function buildBusFormData(data: UpdateBusData) {
   const formData = new FormData();
 
   formData.append("busName", data.busName);
@@ -24,11 +26,15 @@ export async function createBus(data: CreateBusData) {
     formData.append("image", data.image);
   }
 
+  return formData;
+}
+
+export async function createBus(data: CreateBusData) {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL}/api/buses`,
     {
       method: "POST",
-      body: formData,
+      body: buildBusFormData(data),
       credentials: "include",
     }
   );
@@ -41,3 +47,71 @@ export async function createBus(data: CreateBusData) {
 
   return result;
 }
+
+export async function updateBus(id: string, data: UpdateBusData) {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/api/buses/${id}`,
+    {
+      method: "PUT",
+      body: buildBusFormData(data),
+      credentials: "include",
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Failed to update bus");
+  }
+
+  return result;
+}
+
+export async function deleteBus(id: string) {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/api/buses/${id}`,
+    {
+      method: "DELETE",
+      credentials: "include",
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Failed to delete bus");
+  }
+
+  return result;
+}
+
+export const createTrip = async (tripData: {
+  busId: string;
+  from: string;
+  to: string;
+  departureDate: string;
+  departureTime: string;
+  arrivalDate: string;
+  arrivalTime: string;
+  ticketPrice: number;
+}) => {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/api/trips`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+      body: JSON.stringify(tripData),
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to create trip");
+  }
+
+  return data;
+};

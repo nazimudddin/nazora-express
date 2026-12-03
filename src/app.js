@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import paymentsRouter from "./modules/payments/payments.routes.js";
 import busRouter from "./modules/buses/bus.routes.js";
+import tripRouter from "./modules/trips/trip.route.js";
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/payments", paymentsRouter);
 app.use("/api/buses", busRouter);
+app.use("/api/trips", tripRouter); // Use the same busRouter for trips
 
 
 // Health-check route
