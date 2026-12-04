@@ -15,6 +15,7 @@ import {
 
 import { getMyBuses, getMyTrips } from "@/lib/action";
 import { createTrip } from "@/lib/mutations/bus";
+import { Button } from "@base-ui/react";
 
 interface Bus {
   _id: string;

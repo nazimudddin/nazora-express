@@ -11,6 +11,7 @@ import {
   CreditCard,
   User,
   Route,
+  BusFront,
 } from "lucide-react"
 
 import { authClient } from "@/lib/auth-client"
@@ -35,6 +36,7 @@ const sidebarMenus = {
 
   passenger: [
     { name: "Overview", route: "/dashboard/passenger", icon: LayoutDashboard },
+    { name: "Browse Trips", route: "/dashboard/passenger/browse", icon: BusFront },
     {
       name: "My Bookings",
       route: "/dashboard/passenger/bookings",

@@ -15,6 +15,7 @@ busRouter.get(
   verifyOperator,
   busController.LoadAllBuses
 );
+busRouter.get("/:id", verifyAuth, busController.getBusById);
 busRouter.put(
   "/:id",
   verifyAuth,

@@ -41,6 +41,30 @@ const LoadAllBuses = async (req, res) => {
     });
   }
 };
+const getBusById = async (req, res) => {
+  try {
+    const bus = await busService.getBusById(req.params.id);
+
+    if (!bus) {
+      return res.status(404).send({
+        success: false,
+        message: "Bus not found",
+      });
+    }
+
+    res.status(200).send({
+      success: true,
+      message: "Bus fetched successfully",
+      result: bus,
+    });
+  } catch (error) {
+    res.status(500).send({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 const updateBus = async (req, res) => {
   try {
     const busData = {
@@ -103,6 +127,7 @@ const deleteBus = async (req, res) => {
 
 export default {
   LoadAllBuses,
+  getBusById,
   createBus,
   updateBus,
   deleteBus,

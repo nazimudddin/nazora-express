@@ -16,6 +16,14 @@ const LoadAllBuses = async (operatorId) => {
   return buses;
 };
 
+const getBusById = async (id) => {
+  if (!ObjectId.isValid(id)) {
+    return null;
+  }
+
+  return busCollection().findOne({ _id: new ObjectId(id) });
+};
+
 const updateBus = async (id, operatorId, data) => {
   const result = await busCollection().updateOne(
     { _id: new ObjectId(id), operatorId },
@@ -36,6 +44,7 @@ const deleteBus = async (id, operatorId) => {
 export default {
   createBus,
   LoadAllBuses,
+  getBusById,
   updateBus,
   deleteBus
 };

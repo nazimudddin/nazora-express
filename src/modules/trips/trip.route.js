@@ -7,5 +7,6 @@ tripRouter.post("/" ,
     verifyAuth,
     verifyOperator,
      tripController.createTrip); 
-tripRouter.get("/", verifyAuth, verifyOperator, tripController.getAllTrips);
+tripRouter.get("/", verifyAuth, tripController.getAllTrips);
+tripRouter.get("/:id", verifyAuth, tripController.getTripById);
 export default tripRouter;
